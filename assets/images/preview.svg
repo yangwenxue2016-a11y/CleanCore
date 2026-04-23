@@ -1,0 +1,27 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" rx="28" fill="#040816"/>
+  <circle cx="165" cy="117" r="150" fill="#44D3FF" fill-opacity="0.18"/>
+  <circle cx="1022" cy="87" r="170" fill="#8B5DFF" fill-opacity="0.2"/>
+  <rect x="54" y="52" width="1092" height="526" rx="28" fill="url(#paint0_linear)" fill-opacity="0.32" stroke="#243A68"/>
+  <text x="90" y="140" fill="#8FEFFF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="26" letter-spacing="6">SAFE FRONT-END ANALYZER</text>
+  <text x="90" y="220" fill="#ECF5FF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="62" font-weight="700">SafeSweep 电脑冗余垃圾清理分析工具</text>
+  <text x="90" y="286" fill="#C9DAF2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="28">纯前端 · 无后端 · 本地运行 · 只做模拟分析与手动清理指引</text>
+  <rect x="90" y="338" width="330" height="150" rx="24" fill="#0B1630" stroke="#22436F"/>
+  <rect x="450" y="338" width="300" height="150" rx="24" fill="#0B1630" stroke="#22436F"/>
+  <rect x="782" y="338" width="274" height="150" rx="24" fill="#0B1630" stroke="#22436F"/>
+  <text x="120" y="388" fill="#8FEFFF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="22">一键模拟扫描</text>
+  <text x="120" y="432" fill="#ECF5FF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="42" font-weight="700">6.42 GB</text>
+  <text x="120" y="470" fill="#A9BFD9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20">可释放空间（模拟）</text>
+  <text x="478" y="388" fill="#8FEFFF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="22">状态评分</text>
+  <text x="478" y="432" fill="#ECF5FF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="42" font-weight="700">82 分</text>
+  <text x="478" y="470" fill="#A9BFD9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20">建议优先清理缓存与临时文件</text>
+  <text x="810" y="388" fill="#8FEFFF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="22">安全边界</text>
+  <text x="810" y="432" fill="#ECF5FF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="24" font-weight="700">不读盘 / 不删文件</text>
+  <text x="810" y="470" fill="#A9BFD9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20">仅展示模拟分析结果</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="94" y1="76" x2="1060" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F2246"/>
+      <stop offset="1" stop-color="#070F21"/>
+    </linearGradient>
+  </defs>
+</svg>

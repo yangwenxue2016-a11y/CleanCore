@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="一款纯前端、本地运行、只做模拟分析与手动清理指引的电脑冗余垃圾清理分析工具。">
+  <title>SafeSweep · 电脑冗余垃圾清理分析工具</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="topbar glass-card">
+      <div class="brand-wrap">
+        <img src="assets/images/logo.svg" alt="SafeSweep 标志" class="brand-logo">
+        <div>
+          <p class="eyebrow">SAFE FRONT-END ANALYZER</p>
+          <h1>SafeSweep 电脑冗余垃圾清理分析工具</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="securityBtn" class="ghost-btn" type="button">安全说明</button>
+        <button id="scanBtn" class="primary-btn" type="button">一键模拟扫描</button>
+      </div>
+    </header>
+
+    <section class="hero glass-card">
+      <div class="hero-copy">
+        <span class="tag">100% 安全 · 不读盘 · 不删文件 · 不写本地</span>
+        <h2>只做“可清理项分析展示”，不做任何真实文件操作</h2>
+        <p>
+          本工具为纯前端静态页面，所有分析结果均为浏览器内存中的<strong>安全模拟结果</strong>，用于帮助用户理解常见冗余垃圾类型、查看空间占用结构，并获得手动清理步骤。
+        </p>
+        <div class="hero-points">
+          <span>无权限请求</span>
+          <span>无本地文件读写</span>
+          <span>无上传无存储</span>
+          <span>GitHub Pages 直接部署</span>
+        </div>
+      </div>
+      <div class="hero-orb-wrap">
+        <div class="scan-orb">
+          <div class="scan-ring ring-1"></div>
+          <div class="scan-ring ring-2"></div>
+          <div class="scan-ring ring-3"></div>
+          <div class="orb-core">
+            <span id="progressPercent">0%</span>
+            <small>扫描进度</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="security-banner">
+      <div class="security-item glass-card">
+        <strong>红线 01</strong>
+        <p>不访问 C 盘，不读取任何系统目录，不枚举本地文件。</p>
+      </div>
+      <div class="security-item glass-card">
+        <strong>红线 02</strong>
+        <p>不删除、不修改、不写入任何用户文件或系统缓存。</p>
+      </div>
+      <div class="security-item glass-card">
+        <strong>红线 03</strong>
+        <p>仅输出模拟分析结果、分类统计与手动清理建议。</p>
+      </div>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="overview-panel glass-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SCAN OVERVIEW</p>
+            <h3>扫描总览</h3>
+          </div>
+          <span id="scanStatus" class="status-pill idle">待开始</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>可清理项</span>
+            <strong id="junkCount">0</strong>
+            <small>常见冗余条目</small>
+          </article>
+          <article class="stat-card">
+            <span>可释放空间</span>
+            <strong id="reclaimSize">0 GB</strong>
+            <small>模拟测算</small>
+          </article>
+          <article class="stat-card">
+            <span>垃圾类型</span>
+            <strong id="categoryCount">0</strong>
+            <small>分类维度</small>
+          </article>
+          <article class="stat-card">
+            <span>性能预估</span>
+            <strong id="boostEstimate">0%</strong>
+            <small>启动 / 响应改善</small>
+          </article>
+        </div>
+
+        <div class="progress-strip">
+          <div class="progress-meta">
+            <span id="currentStage">等待启动扫描</span>
+            <span id="currentStageDetail">点击右上角按钮开始安全模拟分析</span>
+          </div>
+          <div class="linear-progress">
+            <span id="linearBar"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="score-panel glass-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DEVICE HEALTH</p>
+            <h3>电脑状态评分</h3>
+          </div>
+        </div>
+        <div class="score-wrap">
+          <div class="score-gauge">
+            <svg viewBox="0 0 120 120" class="gauge-svg" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" class="gauge-bg"></circle>
+              <circle cx="60" cy="60" r="50" class="gauge-progress" id="scoreCircle"></circle>
+            </svg>
+            <div class="score-center">
+              <strong id="deviceScore">98</strong>
+              <span>分</span>
+            </div>
+          </div>
+          <div class="score-text">
+            <p id="scoreLabel">初始安全状态</p>
+            <ul id="scoreNotes" class="bullet-list">
+              <li>当前未执行模拟扫描。</li>
+              <li>分数仅反映模拟结果，不代表真实系统状态。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart-panel glass-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SPACE MAP</p>
+            <h3>空间占用统计</h3>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <canvas id="spaceChart" aria-label="空间占用分布图"></canvas>
+            <p class="chart-fallback" id="spaceFallback">图表将在扫描完成后生成。</p>
+          </div>
+          <div class="chart-card">
+            <canvas id="countChart" aria-label="可清理项数量统计图"></canvas>
+            <p class="chart-fallback" id="countFallback">图表将在扫描完成后生成。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="category-panel glass-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CATEGORY DETAILS</p>
+            <h3>分类结果</h3>
+          </div>
+        </div>
+        <div id="categoryList" class="category-list empty-state">
+          <div class="empty-card">
+            <h4>尚未生成分类数据</h4>
+            <p>点击“一键模拟扫描”后，将展示浏览器缓存、系统临时文件、软件缓存、日志文件、更新残留、空文件夹等常见冗余类型。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-panel glass-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CLEANUP ITEMS</p>
+            <h3>可清理项清单</h3>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>类型</th>
+                <th>条目</th>
+                <th>数量</th>
+                <th>空间</th>
+                <th>安全操作</th>
+              </tr>
+            </thead>
+            <tbody id="detailTableBody">
+              <tr>
+                <td colspan="5" class="table-empty">等待模拟扫描结果</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="guide-panel glass-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MANUAL CLEANUP GUIDE</p>
+            <h3>手动清理步骤</h3>
+          </div>
+        </div>
+        <div id="guideList" class="guide-list">
+          <article class="guide-item active">
+            <div>
+              <strong>系统临时文件</strong>
+              <p>可通过“设置 → 系统 → 存储 → 临时文件”进行人工确认与删除。</p>
+            </div>
+            <span>安全等级：高</span>
+          </article>
+          <article class="guide-item">
+            <div>
+              <strong>浏览器缓存</strong>
+              <p>在各浏览器“设置 → 隐私与安全 → 清除浏览数据”中清理缓存图像与文件。</p>
+            </div>
+            <span>安全等级：高</span>
+          </article>
+          <article class="guide-item">
+            <div>
+              <strong>日志与更新残留</strong>
+              <p>优先使用系统自带磁盘清理工具，避免手动删除未知目录。</p>
+            </div>
+            <span>安全等级：中高</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="startup-panel glass-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">STARTUP ADVICE</p>
+            <h3>启动项优化建议</h3>
+          </div>
+        </div>
+        <div id="startupList" class="startup-list">
+          <article class="startup-item">
+            <strong>云盘同步类</strong>
+            <p>如非开机即需同步，可改为手动启动，减少启动占用。</p>
+          </article>
+          <article class="startup-item">
+            <strong>通讯工具</strong>
+            <p>不常驻时可关闭开机自启动，改善桌面进入速度。</p>
+          </article>
+          <article class="startup-item">
+            <strong>升级助手 / 托盘常驻程序</strong>
+            <p>优先保留安全软件，其他更新助手可视情况关闭自启动。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="securityDialog" class="security-dialog">
+    <div class="dialog-card glass-card">
+      <div class="dialog-head">
+        <h3>安全说明</h3>
+        <button type="button" id="closeDialogBtn" class="close-btn" aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-body">
+        <p><strong>本项目不具备任何本地文件访问能力。</strong> 它不会请求磁盘权限，不会枚举 C 盘目录，不会删除、修改、写入任何文件。</p>
+        <p>所有扫描结果均由前端脚本在浏览器内存中模拟生成，只用于展示常见“可清理项”类别、空间占用结构和手动清理建议。</p>
+        <p>即使部署到 GitHub Pages，也只是静态网页运行环境；项目不依赖后端，不上传用户数据，不在浏览器持久化存储任何扫描结果。</p>
+      </div>
+      <div class="dialog-actions">
+        <button id="closeDialogActionBtn" type="button" class="primary-btn">我知道了</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
