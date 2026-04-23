@@ -3,41 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="一款纯前端、本地运行、只做模拟分析与手动清理指引的电脑冗余垃圾清理分析工具。">
-  <title>SafeSweep · 电脑冗余垃圾清理分析工具</title>
+  <meta name="description" content="CleanCore：纯前端、安全模拟、只做分析展示与手动清理指引的电脑冗余垃圾清理分析工具。">
+  <title>CleanCore · 安全电脑冗余垃圾清理分析工具</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body data-theme="neo-blue">
   <canvas id="particles" aria-hidden="true"></canvas>
 
   <div class="app-shell">
     <header class="topbar glass-card">
       <div class="brand-wrap">
-        <img src="assets/images/logo.svg" alt="SafeSweep 标志" class="brand-logo">
+        <img src="assets/images/logo.svg" alt="CleanCore 标志" class="brand-logo">
         <div>
-          <p class="eyebrow">SAFE FRONT-END ANALYZER</p>
-          <h1>SafeSweep 电脑冗余垃圾清理分析工具</h1>
+          <p class="eyebrow">LOCAL · SAFE · STATIC</p>
+          <h1>CleanCore 电脑冗余垃圾清理分析工具</h1>
+          <p class="brand-subtitle">只做安全分析展示，不读取、不写入、不删除任何本地文件</p>
         </div>
       </div>
-      <div class="topbar-actions">
-        <button id="securityBtn" class="ghost-btn" type="button">安全说明</button>
-        <button id="scanBtn" class="primary-btn" type="button">一键模拟扫描</button>
+
+      <div class="toolbar-wrap">
+        <div class="toolbar-group">
+          <span class="toolbar-label">皮肤</span>
+          <div class="skin-switcher" id="themeSwitcher" role="tablist" aria-label="主题切换">
+            <button type="button" class="skin-btn active" data-theme="neo-blue">深海蓝</button>
+            <button type="button" class="skin-btn" data-theme="aurora-violet">极光紫</button>
+            <button type="button" class="skin-btn" data-theme="graphite-minimal">石墨灰</button>
+          </div>
+        </div>
+        <div class="toolbar-group compact-group">
+          <span class="toolbar-label">界面</span>
+          <button id="compactBtn" class="ghost-btn" type="button" aria-pressed="false">简洁模式</button>
+        </div>
+        <div class="toolbar-group action-group">
+          <button id="securityBtn" class="ghost-btn" type="button">安全说明</button>
+          <button id="scanBtn" class="primary-btn" type="button">一键模拟扫描</button>
+        </div>
       </div>
     </header>
 
     <section class="hero glass-card">
       <div class="hero-copy">
-        <span class="tag">100% 安全 · 不读盘 · 不删文件 · 不写本地</span>
-        <h2>只做“可清理项分析展示”，不做任何真实文件操作</h2>
+        <span class="tag">100% 安全边界 · 浏览器内存模拟 · GitHub Pages 直接部署</span>
+        <h2>聚焦“可清理项识别逻辑 + 手动清理路径 + 风险提示”</h2>
         <p>
-          本工具为纯前端静态页面，所有分析结果均为浏览器内存中的<strong>安全模拟结果</strong>，用于帮助用户理解常见冗余垃圾类型、查看空间占用结构，并获得手动清理步骤。
+          当前版本已升级为更实用的安全辅助模式：你可以用它快速查看 <strong>C 盘常见冗余类别</strong>、占用结构、优先级建议、
+          Windows 系统内置清理入口，以及不同类型垃圾的 <strong>人工删除步骤</strong>。它依然不会碰任何真实文件。
         </p>
         <div class="hero-points">
-          <span>无权限请求</span>
-          <span>无本地文件读写</span>
-          <span>无上传无存储</span>
-          <span>GitHub Pages 直接部署</span>
+          <span>不读 C 盘</span>
+          <span>不删文件</span>
+          <span>不写本地</span>
+          <span>不上传数据</span>
+          <span>支持皮肤切换</span>
+          <span>支持简洁模式</span>
         </div>
       </div>
       <div class="hero-orb-wrap">
@@ -53,19 +73,19 @@
       </div>
     </section>
 
-    <section class="security-banner">
-      <div class="security-item glass-card">
-        <strong>红线 01</strong>
-        <p>不访问 C 盘，不读取任何系统目录，不枚举本地文件。</p>
-      </div>
-      <div class="security-item glass-card">
-        <strong>红线 02</strong>
-        <p>不删除、不修改、不写入任何用户文件或系统缓存。</p>
-      </div>
-      <div class="security-item glass-card">
-        <strong>红线 03</strong>
-        <p>仅输出模拟分析结果、分类统计与手动清理建议。</p>
-      </div>
+    <section class="quick-strip">
+      <article class="mini-card glass-card">
+        <strong>当前能力</strong>
+        <p>模拟分析、分类识别、占用统计、手动清理指引、主题切换。</p>
+      </article>
+      <article class="mini-card glass-card warning-card">
+        <strong>不能实现</strong>
+        <p>浏览器静态站无法安全读取或删除真实 C 盘文件，当前版本未实现该功能。</p>
+      </article>
+      <article class="mini-card glass-card">
+        <strong>推荐方式</strong>
+        <p>通过 Windows 自带“存储感知 / 临时文件 / 磁盘清理”进行人工确认后清理。</p>
+      </article>
     </section>
 
     <main class="dashboard-grid">
@@ -87,7 +107,7 @@
           <article class="stat-card">
             <span>可释放空间</span>
             <strong id="reclaimSize">0 GB</strong>
-            <small>模拟测算</small>
+            <small>安全模拟测算</small>
           </article>
           <article class="stat-card">
             <span>垃圾类型</span>
@@ -163,7 +183,7 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">CATEGORY DETAILS</p>
-            <h3>分类结果</h3>
+            <h3>分类识别结果</h3>
           </div>
         </div>
         <div id="categoryList" class="category-list empty-state">
@@ -186,10 +206,10 @@
             <thead>
               <tr>
                 <th>类型</th>
-                <th>条目</th>
+                <th>识别说明</th>
                 <th>数量</th>
                 <th>空间</th>
-                <th>安全操作</th>
+                <th>建议处理</th>
               </tr>
             </thead>
             <tbody id="detailTableBody">
@@ -233,6 +253,16 @@
         </div>
       </section>
 
+      <section class="system-panel glass-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SAFE CLEANUP ENTRIES</p>
+            <h3>Windows 安全清理入口</h3>
+          </div>
+        </div>
+        <div class="system-grid" id="systemActions"></div>
+      </section>
+
       <section class="startup-panel glass-card">
         <div class="section-heading">
           <div>
@@ -258,19 +288,22 @@
     </main>
   </div>
 
-  <dialog id="securityDialog" class="security-dialog">
+  <dialog id="securityDialog" class="dialog-shell">
     <div class="dialog-card glass-card">
       <div class="dialog-head">
-        <h3>安全说明</h3>
-        <button type="button" id="closeDialogBtn" class="close-btn" aria-label="关闭">×</button>
+        <div>
+          <p class="eyebrow">SECURITY FIRST</p>
+          <h3>安全说明</h3>
+        </div>
+        <button id="closeDialogBtn" class="icon-btn" type="button" aria-label="关闭">×</button>
       </div>
       <div class="dialog-body">
-        <p><strong>本项目不具备任何本地文件访问能力。</strong> 它不会请求磁盘权限，不会枚举 C 盘目录，不会删除、修改、写入任何文件。</p>
+        <p>本项目不具备任何本地文件访问能力。它不会请求磁盘权限，不会枚举 C 盘目录，不会删除、修改、写入任何文件。</p>
         <p>所有扫描结果均由前端脚本在浏览器内存中模拟生成，只用于展示常见“可清理项”类别、空间占用结构和手动清理建议。</p>
-        <p>即使部署到 GitHub Pages，也只是静态网页运行环境；项目不依赖后端，不上传用户数据，不在浏览器持久化存储任何扫描结果。</p>
+        <p>如果你后续确实需要“真实扫描 + 真实删除”，那已经不是 GitHub Pages 静态网页能安全完成的范畴，必须改为具备显式权限控制的本地桌面程序。</p>
       </div>
       <div class="dialog-actions">
-        <button id="closeDialogActionBtn" type="button" class="primary-btn">我知道了</button>
+        <button id="closeDialogActionBtn" class="primary-btn" type="button">我知道了</button>
       </div>
     </div>
   </dialog>
